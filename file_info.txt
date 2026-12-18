@@ -6,7 +6,7 @@ Abbreviations as in the manuscript: SCTL single-cell time-lapse data, PA populat
 data, FOCEI first-order conditional estimation with interaction.
 
 Top level
-  README.md                                         purpose, mapping of manuscript items to folders and scripts, requirements, installation, how to reproduce, tested and not tested parts
+  README.md                                         purpose, mapping of manuscript items to folders and scripts, requirements, installation, how to reproduce
   LICENSE                                           MIT license
   file_info.txt                                     this file
   install.jl                                        installs the Julia environment of MixedEffectDataIntegration/ (registry, instantiate, precompile) and checks the two pinned packages
