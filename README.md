@@ -76,7 +76,7 @@ The Julia package has the submodules `ConversionReaction` and `ExtrinsicApoptosi
 
 ## Manuscript items
 
-The tables below list the scripts that regenerate each item from the saved results. The scripts that recompute the saved results are listed in `file_info.txt`. The runtime column gives the class of the listed scripts and, in parentheses, the class of the recomputation.
+The tables below link each item to its folder and list the scripts that regenerate it from the saved results. The scripts that recompute the saved results are listed in `file_info.txt`. The runtime column gives the class of the listed scripts and, in parentheses, the class of the recomputation.
 
 | Class | Runtime |
 |---|---|
@@ -89,34 +89,34 @@ The tables below list the scripts that regenerate each item from the saved resul
 
 Folders in [`conversion_reaction_model/`](conversion_reaction_model).
 
-| Item | Folder | Scripts | Runtime |
-|---|---|---|---|
-| Figure 4 | [`fig4_data_combinations`](conversion_reaction_model/fig4_data_combinations) | `plot_fig4_data_combinations.py` | A (B) |
-| Figure 6 | [`fig6_profiles`](conversion_reaction_model/fig6_profiles) | `analyse_profile_checks.py`, `identifiability.py`, `plot_profiles.py` | A (D) |
-| Figure S4, Table S4 | [`figS4_tableS4_simulation_study`](conversion_reaction_model/figS4_tableS4_simulation_study) | `plot_ci_width_noise.py`, `make_table_s4.py` | A (D) |
-| Table S3 | [`tableS3_parameter_estimates`](conversion_reaction_model/tableS3_parameter_estimates) | `tableS3_parameter_estimates.jl` | B, about 1 min |
-| Weighted and unweighted fit, Supplementary Results | [`weighting_unweighted_vs_weighted`](conversion_reaction_model/weighting_unweighted_vs_weighted) | `collect.py`, `compare.jl` | B (C) |
-| Gauss-Hermite node check, STAR Methods | [`node_check_gauss_hermite`](conversion_reaction_model/node_check_gauss_hermite) | `node_check.jl` | A |
-| Multistart fits for Figures 4, 6 and S3 | [`fits`](conversion_reaction_model/fits) | see [Rerunning the fits](#rerunning-the-fits) | C |
+| Item | Scripts | Runtime |
+|---|---|---|
+| [Figure 4](conversion_reaction_model/fig4_data_combinations) | `plot_fig4_data_combinations.py` | A (B) |
+| [Figure 6](conversion_reaction_model/fig6_profiles) | `analyse_profile_checks.py`, `identifiability.py`, `plot_profiles.py` | A (D) |
+| [Figure S4, Table S4](conversion_reaction_model/figS4_tableS4_simulation_study) | `plot_ci_width_noise.py`, `make_table_s4.py` | A (D) |
+| [Table S3](conversion_reaction_model/tableS3_parameter_estimates) | `tableS3_parameter_estimates.jl` | B, about 1 min |
+| [Weighted and unweighted fit, Supplementary Results](conversion_reaction_model/weighting_unweighted_vs_weighted) | `collect.py`, `compare.jl` | B (C) |
+| [Gauss-Hermite node check, STAR Methods](conversion_reaction_model/node_check_gauss_hermite) | `node_check.jl` | A |
+| [Multistart fits for Figures 4, 6 and S3](conversion_reaction_model/fits) | see [Rerunning the fits](#rerunning-the-fits) | C |
 
 ### Extrinsic apoptosis model
 
 Folders in [`extrinsic_apoptosis_model/`](extrinsic_apoptosis_model). Figures 3, S1 and S3 show both models and are stored here.
 
-| Item | Folder | Scripts | Runtime |
-|---|---|---|---|
-| Figure 3 | [`fig3_sigma_points_gauss_hermite_monte_carlo`](extrinsic_apoptosis_model/fig3_sigma_points_gauss_hermite_monte_carlo) | `plot_figure3.py` | A (B) |
-| Figure 5, Figure S5 | [`fig5_figS5_data_combinations`](extrinsic_apoptosis_model/fig5_figS5_data_combinations) | `plot_figures.py` | A (C) |
-| Figure 7 | [`fig7_hessian_eigenvalues`](extrinsic_apoptosis_model/fig7_hessian_eigenvalues) | `hessian_floor.py`, `spectrum_five_rows.py`, `plot_spectrum.py` | A (C per start) |
-| Figure S1 | [`figS1_gradient_check`](extrinsic_apoptosis_model/figS1_gradient_check) | `plot_figS1_gradient_check.py` | A (C) |
-| Figure S2 | [`figS2_inner_robustness`](extrinsic_apoptosis_model/figS2_inner_robustness) | `analyse.py` | A (C) |
-| Figure S3 | [`figS3_multistart_waterfalls`](extrinsic_apoptosis_model/figS3_multistart_waterfalls) | `plot_figS3_multistart_waterfalls.py` | A |
-| Figure S6, Table S5 | [`figS6_tableS5_weighting`](extrinsic_apoptosis_model/figS6_tableS5_weighting) | `analyse_apoptosis.py`, `plot_weighting.py` | A |
-| Figure S7, Table S6 | [`figS7_tableS6_recovery`](extrinsic_apoptosis_model/figS7_tableS6_recovery) | `coverage.py`, `plot_recovery.py` | A (D) |
-| Table S7 | [`tableS7_parameter_estimates`](extrinsic_apoptosis_model/tableS7_parameter_estimates) | `table_s7.jl` | B, about 15 min |
-| Near-best unweighted optima, Supplementary Results | [`figS6_tableS5_weighting`](extrinsic_apoptosis_model/figS6_tableS5_weighting) | `analyse_unweighted_near_best.py` | A |
-| Inner optimization away from the estimate, Supplementary Results | [`inner_optimization_away`](extrinsic_apoptosis_model/inner_optimization_away) | `run_local.sh`, then `analyse.py` | D |
-| Multistart fits for Figures 5, 7, S3 and Tables S5 to S7 | [`fits`](extrinsic_apoptosis_model/fits) | see [Rerunning the fits](#rerunning-the-fits) | D |
+| Item | Scripts | Runtime |
+|---|---|---|
+| [Figure 3](extrinsic_apoptosis_model/fig3_sigma_points_gauss_hermite_monte_carlo) | `plot_figure3.py` | A (B) |
+| [Figure 5, Figure S5](extrinsic_apoptosis_model/fig5_figS5_data_combinations) | `plot_figures.py` | A (C) |
+| [Figure 7](extrinsic_apoptosis_model/fig7_hessian_eigenvalues) | `hessian_floor.py`, `spectrum_five_rows.py`, `plot_spectrum.py` | A (C per start) |
+| [Figure S1](extrinsic_apoptosis_model/figS1_gradient_check) | `plot_figS1_gradient_check.py` | A (C) |
+| [Figure S2](extrinsic_apoptosis_model/figS2_inner_robustness) | `analyse.py` | A (C) |
+| [Figure S3](extrinsic_apoptosis_model/figS3_multistart_waterfalls) | `plot_figS3_multistart_waterfalls.py` | A |
+| [Figure S6, Table S5](extrinsic_apoptosis_model/figS6_tableS5_weighting) | `analyse_apoptosis.py`, `plot_weighting.py` | A |
+| [Figure S7, Table S6](extrinsic_apoptosis_model/figS7_tableS6_recovery) | `coverage.py`, `plot_recovery.py` | A (D) |
+| [Table S7](extrinsic_apoptosis_model/tableS7_parameter_estimates) | `table_s7.jl` | B, about 15 min |
+| [Near-best unweighted optima, Supplementary Results](extrinsic_apoptosis_model/figS6_tableS5_weighting) | `analyse_unweighted_near_best.py` | A |
+| [Inner optimization away from the estimate, Supplementary Results](extrinsic_apoptosis_model/inner_optimization_away) | `run_local.sh`, then `analyse.py` | D |
+| [Multistart fits for Figures 5, 7, S3 and Tables S5 to S7](extrinsic_apoptosis_model/fits) | see [Rerunning the fits](#rerunning-the-fits) | D |
 
 Figure 1 is [`img/conception.png`](img/conception.png). Figure 2 and Tables S1 and S2 show the model scheme, the model equations and the data overview and contain no computed results.
 
