@@ -63,18 +63,16 @@ Plot scripts run from any working directory and write into the `figures/` and `r
 
 ```text
 .
-├── MixedEffectDataIntegration/   Julia package with the submodules ConversionReaction and ExtrinsicApoptosis
-│   ├── src/
-│   └── data/                     experimental and synthetic data, start points
-├── conversion_reaction_model/    one folder per manuscript item, fits/
-├── extrinsic_apoptosis_model/    one folder per manuscript item, fits/, items that show both models
-├── img/                          conception.png (Figure 1) and the data-type icons of the plots
-├── install.jl                    installation of the Julia environment
+├── MixedEffectDataIntegration/   Julia package with src/ and data/
+├── conversion_reaction_model/    items of the conversion reaction model
+├── extrinsic_apoptosis_model/    items of the apoptosis model and of both models
+├── img/                          Figure 1 and the data-type icons
+├── install.jl                    installs the Julia environment
 ├── requirements.txt              Python packages of the plot scripts
 └── file_info.txt                 every script with its inputs and dependencies
 ```
 
-Each item folder holds its scripts at the top level, its inputs in `data/`, its saved results in `results/` and the figure files of the manuscript in `figures/`. Every file is stored once. A script that uses a file of another item reads it through a relative path.
+The Julia package has the submodules `ConversionReaction` and `ExtrinsicApoptosis`. Its `data/` folder holds the experimental and synthetic data and the start points of the fits. The two model folders contain one folder per manuscript item and a folder `fits/` with the multistart fits. Each item folder holds its scripts at the top level, its inputs in `data/`, its saved results in `results/` and the figure files of the manuscript in `figures/`. Every file is stored once. A script that uses a file of another item reads it through a relative path.
 
 ## Manuscript items
 
@@ -132,13 +130,40 @@ A rerun reproduces Table S3 exactly. For Table S7 it reproduces the estimate exa
 
 Each fit is one local optimization from one start. The starts are independent, so `run_local.sh` runs several of them in parallel. `NPAR` sets the number of parallel processes and `THREADS` the number of Julia threads per process.
 
-| Fits | Commands in the folder | Starts and settings | Runtime |
-|---|---|---|---|
-| Conversion reaction model, 7 data combinations, [`conversion_reaction_model/fits`](conversion_reaction_model/fits) | `bash run_local.sh 8`<br>`python3 collect.py` | 200 starts per combination, 1000 iterations, weighted objective, Gauss-Hermite with 12 nodes, 1 thread per fit | about 200 s per fit with SCTL data and 13 s without, about 47 core-hours in total |
-| Apoptosis model, 5 data combinations, [`extrinsic_apoptosis_model/fits`](extrinsic_apoptosis_model/fits) | `NPAR=4 THREADS=8 ./run_local.sh sctl_pa 1 600`<br>`python3 collect_starts.py out` | 600 starts per combination, 1000 iterations, weighted objective, Gauss-Hermite with 6 nodes | 1 to 5 hours per start with SCTL data on 8 threads, minutes to 1 hour without, days in total |
-| Conversion reaction model, weighted and unweighted fit, [`conversion_reaction_model/weighting_unweighted_vs_weighted`](conversion_reaction_model/weighting_unweighted_vs_weighted) | `bash run_local.sh 8`<br>`python3 collect.py`<br>`julia -t 8 --project=../../MixedEffectDataIntegration compare.jl` | 50 starts per fit | about 250 to 310 s per start |
+### Conversion reaction model, seven data combinations
 
-The first argument of the apoptosis `run_local.sh` selects the data combination (`all`, `cd95`, `sctl_pa`, `sctl_scsh`, `pa_scsh`), the other two the range of starts. A single start is run with `./run_local.sh ROW k k` for the apoptosis model, `bash run_task.sh SCEN k` for the conversion reaction model and `bash run_task.sh ARM k` for the weighted and unweighted conversion fit. The start points are stored in `MixedEffectDataIntegration/data/ConversionReaction/start_points_200.csv` and `MixedEffectDataIntegration/data/ExtrinsicApoptosis/start_points_600/`.
+```shell
+cd conversion_reaction_model/fits
+bash run_local.sh 8
+python3 collect.py
+```
+
+200 starts per data combination with 1000 iterations each, the weighted objective, Gauss-Hermite quadrature with 12 nodes and one thread per fit. A fit takes about 200 s with SCTL data and 13 s without, about 47 core-hours in total.
+
+### Apoptosis model, five data combinations
+
+```shell
+cd extrinsic_apoptosis_model/fits
+NPAR=4 THREADS=8 ./run_local.sh sctl_pa 1 600
+python3 collect_starts.py out
+```
+
+The first argument selects the data combination (`all`, `cd95`, `sctl_pa`, `sctl_scsh`, `pa_scsh`), the other two the range of starts. 600 starts per data combination with 1000 iterations each, the weighted objective and Gauss-Hermite quadrature with 6 nodes. A start takes 1 to 5 hours with SCTL data on 8 threads and minutes to 1 hour without, days in total.
+
+### Conversion reaction model, weighted and unweighted fit
+
+```shell
+cd conversion_reaction_model/weighting_unweighted_vs_weighted
+bash run_local.sh 8
+python3 collect.py
+julia -t 8 --project=../../MixedEffectDataIntegration compare.jl
+```
+
+50 starts per fit, about 250 to 310 s per start.
+
+### Single starts and test runs
+
+A single start is run with `./run_local.sh ROW k k` for the apoptosis model, `bash run_task.sh SCEN k` for the conversion reaction model and `bash run_task.sh ARM k` for the weighted and unweighted conversion fit. The start points are stored in `MixedEffectDataIntegration/data/ConversionReaction/start_points_200.csv` and `MixedEffectDataIntegration/data/ExtrinsicApoptosis/start_points_600/`.
 
 The defaults of all scripts are the counts used in the manuscript. Smaller values of count variables such as `ITERATIONS` give test runs only. The commands of the remaining studies are given in the headers of their scripts.
 
