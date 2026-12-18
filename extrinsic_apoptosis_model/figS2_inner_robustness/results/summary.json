@@ -1,0 +1,16 @@
+{
+  "cells": 160,
+  "random_starts": 80000,
+  "diagnostic_starts": 320,
+  "tolerance": 0.0001,
+  "near_best_min": 302,
+  "near_best_median": 500.0,
+  "near_best_max": 500,
+  "all_500_near_best_cells": 155,
+  "finite_random": 80000,
+  "errors": 0,
+  "max_improvement_over_stored": 8.506830795340647e-10,
+  "representative_cell": 141,
+  "representative_experiment": 7,
+  "n_cells_with_stored_improvement_above_tolerance": 0
+}

@@ -1,0 +1,31 @@
+scenario,quantity,identified,status,n,relative_error
+all,SCTL CD95,True,fitted,1902,0.16604338895226656
+all,Event CD95,True,fitted,120,0.0536041421056921
+all,SCTL WT,True,fitted,635,0.35580193178148584
+all,Event WT,True,fitted,40,0.0032993660100164987
+all,PA,True,fitted,48,0.05918588560976172
+all,SCSH,True,fitted,8,0.1108895465862241
+pa_scsh,SCTL CD95,False,not identified,0,
+pa_scsh,Event CD95,False,not identified,0,
+pa_scsh,SCTL WT,False,not identified,0,
+pa_scsh,Event WT,False,not identified,0,
+pa_scsh,PA,True,fitted,48,0.034098850872271685
+pa_scsh,SCSH,True,fitted,8,0.11091048632511327
+sctl_scsh,SCTL CD95,True,fitted,1902,0.11962332391003404
+sctl_scsh,Event CD95,True,fitted,120,0.06099939967397217
+sctl_scsh,SCTL WT,True,fitted,635,0.33940303666228483
+sctl_scsh,Event WT,True,fitted,40,0.0031730934635471825
+sctl_scsh,PA,True,predicted,48,0.5380936148036659
+sctl_scsh,SCSH,True,fitted,8,0.11092446421130234
+sctl_pa,SCTL CD95,True,fitted,1902,0.1609899961204641
+sctl_pa,Event CD95,True,fitted,120,0.052165819879753994
+sctl_pa,SCTL WT,True,fitted,635,0.3492899500841876
+sctl_pa,Event WT,True,fitted,40,0.0033706506175779126
+sctl_pa,PA,True,fitted,48,0.05896064445259124
+sctl_pa,SCSH,True,predicted,8,1.0661403627083568
+cd95,SCTL CD95,True,fitted,1902,0.1660422030262969
+cd95,Event CD95,True,fitted,120,0.05652477138162139
+cd95,SCTL WT,False,not identified,0,
+cd95,Event WT,False,not identified,0,
+cd95,PA,True,fitted,48,0.05522986855103702
+cd95,SCSH,True,fitted,8,0.11089089453213669

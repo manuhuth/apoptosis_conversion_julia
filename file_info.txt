@@ -1,0 +1,245 @@
+file_info.txt
+
+Inventory of the replication folder. Paths are relative to the folder root. Scripts read files of other folders through the
+relative paths listed under 'Reads from other folders'. The mapping of manuscript items to folders is in README.md.
+Abbreviations as in the manuscript: SCTL single-cell time-lapse data, PA population-average data, SCSH single-cell snapshot
+data, FOCEI first-order conditional estimation with interaction.
+
+Top level
+  README.md                                         purpose, mapping of manuscript items to folders and scripts, requirements, installation, how to reproduce, tested and not tested parts
+  LICENSE                                           MIT license
+  file_info.txt                                     this file
+  install.jl                                        installs the Julia environment of MixedEffectDataIntegration/ (registry, instantiate, precompile) and checks the two pinned packages
+  requirements.txt                                  pinned Python packages of the plot scripts
+  img/                                              conception.png (Figure 1), icons/ (data-type icons used by the plot scripts)
+  MixedEffectDataIntegration/                       Julia package: Project.toml, Manifest.toml, src/, data/
+  conversion_reaction_model/                        items of the conversion reaction model
+  extrinsic_apoptosis_model/                        items of the extrinsic apoptosis model and the items of both models (Figure 3, S1, S3)
+
+MixedEffectDataIntegration/
+  Project.toml                                      package environment; NoLimits and InteriorPointBFGS pinned to commits in [sources]
+  Manifest.toml                                     versions of all packages (Julia 1.12.2)
+  src/MixedEffectDataIntegration.jl                 package module; includes the shared files and the submodules ConversionReaction and ExtrinsicApoptosis
+  src/fit.jl                                        shared building blocks of a NoLimits fit: data model, FOCEI objective, extra objective, sandwich covariance, result files
+  src/population_average.jl                         population means of model outputs over the random effects (Gauss-Hermite, sigma points, Monte Carlo), PA and SCSH log-likelihood terms
+  src/ConversionReaction/ConversionReaction.jl      submodule of the conversion reaction model
+  src/ConversionReaction/data.jl                    reads the synthetic data, the 200 start points and the true parameters
+  src/ConversionReaction/fit.jl                     building blocks of the conversion fit (bounds, data model, PA and SCSH objective)
+  src/ConversionReaction/likelihood.jl              PA and SCSH log-likelihoods of the conversion reaction model
+  src/ConversionReaction/model.jl                   SCTL part of the conversion reaction model as a NoLimits model
+  src/ConversionReaction/simulate.jl                synthetic datasets of the conversion reaction model (simulation study)
+  src/ConversionReaction/uncertainty.jl             FOCEI gradient, Hessian columns, scores and sandwich meat of an estimate (Table S3, simulation study)
+  src/ExtrinsicApoptosis/ExtrinsicApoptosis.jl      submodule of the extrinsic apoptosis model
+  src/ExtrinsicApoptosis/data.jl                    reads the experimental data and one of the 600 start points
+  src/ExtrinsicApoptosis/fit.jl                     building blocks of the apoptosis fit (optimizer parameterization, bounds, data model, PA and SCSH objective)
+  src/ExtrinsicApoptosis/likelihood.jl              PA and SCSH log-likelihoods of the extrinsic apoptosis model
+  src/ExtrinsicApoptosis/model.jl                   SCTL part of the extrinsic apoptosis model as a NoLimits model
+  src/ExtrinsicApoptosis/simulate.jl                synthetic datasets of the extrinsic apoptosis model (simulation study)
+  src/ExtrinsicApoptosis/uncertainty.jl             FOCEI gradient, Hessian columns, scores and sandwich meat of an estimate (Table S7, Figure 7)
+  data/ConversionReaction/start_points_200.csv      200 start vectors (log scale, 7 columns) of the conversion fits
+  data/ConversionReaction/simulated_seed20261019/   synthetic dataset of the conversion reaction model (random seed 20261019): sctl.csv, sctl_events.csv, pa.csv, scsh.csv
+  data/ExtrinsicApoptosis/                          experimental data: sctl.csv, sctl_events.csv, pa.csv, scsh.csv
+  data/ExtrinsicApoptosis/start_points_600/         start_<k>.txt, the 600 start vectors of the apoptosis multistart
+
+conversion_reaction_model/fig4_data_combinations/
+  curves.jl                                         Model curves of Figure 4 at the best fit of each data combination, written to data/.
+  plot_fig4_data_combinations.py                    Figure 4: fits of the conversion reaction model to the seven data combinations and relative prediction errors.
+  data/                                             13 files, 0.2 MB
+  results/                                          1 file, 0.0 MB
+  figures/                                          2 files, 2.0 MB
+    fig4_data_combinations.pdf, fig4_data_combinations.png
+  Reads from other folders:
+    ../fits/results/<SCEN>/parameter_estimate.txt (curves.jl)
+    ../figS4_tableS4_simulation_study/results/errors.csv
+    ../../MixedEffectDataIntegration/data/ConversionReaction/simulated_seed20261019/
+    ../../img/icons/
+
+conversion_reaction_model/fig6_profiles/
+  analyse_profile_checks.py                         Validity checks of the recorded profiles and attempts into results/profile_checks/ (no model evaluation).
+  checkpoint.jl                                     Checkpoint helpers of profile.jl (included).
+  identifiability.py                                Identifiability per data combination and side from results/profile_checks/.
+  make_grids.py                                     Profile design of Figure 6: grids, data combinations, task list (data/).
+  plot_profiles.py                                  Figure 6: objective profiles of the conversion reaction model for the seven data combinations.
+  profile.jl                                        One objective profile (one task of data/tasks.csv) into results/profiles/.
+  reevaluate_tau.jl                                 Re-evaluation of the four SCTL log_tau profiles into results/tau_reevaluation/.
+  run_local.sh                                      Runs profile.jl for all tasks or reevaluate_tau.jl for the four SCTL data combinations.
+  tau_corrections.py                                Corrections of the four SCTL log_tau profiles (imported by analyse_profile_checks.py).
+  data/                                             3 files, 0.2 MB
+  results/                                          100 files, 11.1 MB
+  figures/                                          2 files, 1.0 MB
+    fig6_conversion_profiles.pdf, fig6_conversion_profiles.png
+  Reads from other folders:
+    ../fits/results/<scenario>/parameter_estimate.txt, ../fits/results/summary.csv
+    ../../img/icons/
+
+conversion_reaction_model/figS4_tableS4_simulation_study/
+  collect.jl                                        Summary of the simulation study over datasets from the per-task outputs of study.jl into results/.
+  make_table_s4.py                                  Table S4 (recovery of the conversion parameters) as LaTeX rows and csv.
+  plot_ci_width_noise.py                            Figure S4: median width of the 95 % Wald intervals against the noise factor.
+  run_local.sh                                      Runs all tasks of the simulation study (100 datasets, 3 noise factors, 7 data combinations).
+  study.jl                                          One task of the simulation study: one simulated dataset, one data combination, one noise factor.
+  results/                                          9 files, 3.0 MB
+  figures/                                          2 files, 0.2 MB
+    figS4_ci_width_noise.pdf, figS4_ci_width_noise.png
+
+conversion_reaction_model/fits/
+  collect.py                                        Per-start tables and best fits of the seven data combinations (results/).
+  fit_conversion_one_start.jl                       One fit of the conversion reaction model (FOCEI, InteriorPointBFGS) from one start point.
+  run_local.sh                                      All fits of Figure 4: 7 data combinations x 200 starts.
+  run_task.sh                                       One fit (fit_conversion_one_start.jl) for one data combination and one start.
+  results/                                          15 files, 0.3 MB
+
+conversion_reaction_model/node_check_gauss_hermite/
+  node_check.jl                                     Gauss-Hermite node check of the conversion moments (STAR Methods), written to results/node_errors.csv.
+  results/                                          1 file, 0.0 MB
+
+conversion_reaction_model/tableS3_parameter_estimates/
+  tableS3_parameter_estimates.jl                    Table S3: objective check at the optimum, sandwich standard errors and 95 % Wald intervals.
+  results/                                          5 files, 0.0 MB
+  Reads from other folders:
+    ../weighting_unweighted_vs_weighted/results/weighted/parameter_estimate.txt and random_effect_modes.csv
+
+conversion_reaction_model/weighting_unweighted_vs_weighted/
+  collect.py                                        Collects the fits of the 50 starts of the weighted and the unweighted fit into results/<arm>/.
+  compare.jl                                        Weighted against unweighted fit at the best start of each: sandwich, estimates, fit per data type (no fits).
+  run_local.sh                                      The 50 starts of the weighted and the unweighted fit.
+  run_task.sh                                       One fit (../fits/fit_conversion_one_start.jl) of one arm for one start of data/start_rows.txt.
+  data/                                             1 file, 0.0 MB
+  results/                                          12 files, 0.0 MB
+  Reads from other folders:
+    ../fits/fit_conversion_one_start.jl (run_task.sh)
+
+extrinsic_apoptosis_model/fig3_sigma_points_gauss_hermite_monte_carlo/
+  accuracy_apoptosis.jl                             Figure 3 (c, d), apoptosis model: errors of the PA mean and SCSH variance for Gauss-Hermite, sigma points, Monte Carlo.
+  accuracy_conversion.jl                            Figure 3 (c, d), conversion reaction model: the same errors.
+  apoptosis.jl                                      Figure 3 (a, b): Gauss-Hermite reference and scatter data of one PA time course.
+  gh_scatter_apoptosis.jl                           Figure 3 (a): Gauss-Hermite nodes of the apoptosis PA means.
+  plot_figure3.py                                   Figure 3: sigma points, Gauss-Hermite nodes and Monte Carlo draws.
+  run_all.sh                                        Recomputes all results of Figure 3 into results/.
+  results/                                          14 files, 0.4 MB
+  figures/                                          2 files, 0.7 MB
+    fig3_sigma_points.pdf, fig3_sigma_points.png
+  Reads from other folders:
+    ../fits/results/all/parameter_estimate.txt
+    ../../conversion_reaction_model/weighting_unweighted_vs_weighted/results/weighted/parameter_estimate.txt
+    ../../img/icons/
+
+extrinsic_apoptosis_model/fig5_figS5_data_combinations/
+  export_predictions.jl                             Prediction exports of Figure 5 and Figure S5 at the best fit of one data combination (no optimization).
+  plot_figures.py                                   Figure 5 (panels a and b, c) and Figure S5 from the prediction exports.
+  run_local.sh                                      export_predictions.jl for the five data combinations.
+  data/                                             1 file, 0.0 MB
+  results/                                          26 files, 11.7 MB
+  figures/                                          12 files, 4.4 MB
+    fig5a.pdf, fig5a.png, fig5bc.pdf, fig5bc.png, figS5_part1.pdf, figS5_part1.png, figS5_part2.pdf, figS5_part2.png, figS5_part3.pdf, figS5_part3.png, figS5_part4.pdf, figS5_part4.png
+  Reads from other folders:
+    ../fits/results/<row>/ (parameter_estimate.txt, random_effect_modes.csv, starts.csv)
+    ../../img/icons/
+
+extrinsic_apoptosis_model/fig7_hessian_eigenvalues/
+  common.jl                                         Shared setup of refit.jl and hessian_mc.jl (included): data combination, objective, mode selection.
+  hessian.jl                                        Hessian at the estimate of one start, rows cd95, sctl_pa, pa_scsh.
+  hessian_all.jl                                    Hessian at the estimate of one start, row all (as table_s7.jl).
+  hessian_floor.py                                  Eigenvalues of the SCTL and SCSH Hessians with the resolution floor.
+  hessian_mc.jl                                     Hessian at a refit of refit.jl with mode selection, row sctl_scsh.
+  plot_spectrum.py                                  Figure 7: Hessian eigenvalue spectra, five data combinations x 10 starts.
+  refit.jl                                          Mode-consistent refinement of one fit of a data combination, started at its multistart estimate.
+  run_local.sh                                      Runs the Figure 7 computations of one row (stages hessian and refit).
+  spectrum_five_rows.py                             Spectrum table of the five rows (long format) with the common resolution floor.
+  data/                                             113 files, 0.6 MB
+  results/                                          179 files, 1.5 MB
+  figures/                                          2 files, 1.4 MB
+    fig7_hessian_spectrum_five_rows.pdf, fig7_hessian_spectrum_five_rows.png
+  Reads from other folders:
+    ../fits/results/<row>/parameter_estimate.txt and random_effect_modes.csv (best start of each row)
+    ../tableS7_parameter_estimates/results/hessian.csv and objective_check.csv (best start of row all)
+    ../../img/icons/
+
+extrinsic_apoptosis_model/figS1_gradient_check/
+  conversion_gradients.jl                           Figure S1, conversion reaction model: finite differences and ForwardDiff against the closed-form reference, timings, on the synthetic dataset data/conversion_synthetic_data/.
+  fd_sctl_apoptosis.jl                              Finite differences of the FOCEI objective of one SCTL experiment at the check point.
+  fd_timing_apoptosis.jl                            Timing of the forward and central finite-difference gradient of one SCTL experiment.
+  modes_sens_apoptosis.jl                           Modes of the 160 cells at the check point (data/), run first.
+  pa_scsh_apoptosis.jl                              Gradients of the PA and SCSH terms at the check point.
+  plot_figS1_gradient_check.py                      Figure S1: finite differences and forward sensitivities against ForwardDiff.
+  run_local.sh                                      Recomputes the results of Figure S1 (targets modes, conversion, pa_scsh, sctl, fd_sctl, fd_timing).
+  sctl_methods_apoptosis.jl                         FOCEI value and gradient of one SCTL experiment by ForwardDiff and forward sensitivities.
+  sens_apoptosis.jl                                 Forward-sensitivity value and gradient of the apoptosis objective (included).
+  sensitivity.jl                                    Forward sensitivity equations shared by both models (included).
+  setup_apoptosis.jl                                Shared setup of the apoptosis scripts of Figure S1 (included).
+  data/                                             9 files, 0.1 MB
+  results/                                          144 files, 0.7 MB
+  figures/                                          2 files, 0.6 MB
+    figS1_gradient_check.pdf, figS1_gradient_check.png
+  Reads from other folders:
+    ../../img/icons/
+
+extrinsic_apoptosis_model/figS2_inner_robustness/
+  analyse.py                                        Summary of the 160 x 502 inner solves and Figure S2.
+  study.jl                                          Inner optimization robustness at the fitted population parameters, one file per cell.
+  results/                                          3 files, 0.2 MB
+  figures/                                          2 files, 0.2 MB
+    figS2_inner_robustness.pdf, figS2_inner_robustness.png
+  Reads from other folders:
+    ../fits/results/all/ (parameter_estimate.txt, random_effect_modes.csv)
+
+extrinsic_apoptosis_model/figS3_multistart_waterfalls/
+  plot_figS3_multistart_waterfalls.py               Figure S3: multistart waterfalls and parameter plots of both models.
+  data/                                             3 files, 0.4 MB
+  results/                                          3 files, 0.1 MB
+  figures/                                          4 files, 1.3 MB
+    figS3_multistart_apoptosis.pdf, figS3_multistart_apoptosis.png, figS3_multistart_conversion.pdf, figS3_multistart_conversion.png
+  Reads from other folders:
+    ../../conversion_reaction_model/fits/results/SCTL_PA_SCSH/starts.csv
+
+extrinsic_apoptosis_model/figS6_tableS5_weighting/
+  analyse_apoptosis.py                              Fit quality per data type of the weighted (start 334) and the unweighted (start 41) fit.
+  analyse_unweighted_near_best.py                   Fit quality of the 27 near-best unweighted optima (Supplementary Results).
+  plot_weighting.py                                 Figure S6 and Table S5.
+  data/                                             120 files, 2.8 MB
+  results/                                          7 files, 0.0 MB
+  figures/                                          2 files, 0.3 MB
+    figS6_weighting_comparison.pdf, figS6_weighting_comparison.png
+  Reads from other folders:
+    ../../MixedEffectDataIntegration/data/ExtrinsicApoptosis/sctl.csv
+
+extrinsic_apoptosis_model/figS7_tableS6_recovery/
+  collect_results.py                                Condenses the outputs of study.jl into results/starts_final.csv and results/intervals.csv.
+  coverage.py                                       Coverage of the sandwich Wald intervals over the 100 datasets.
+  plot_recovery.py                                  Figure S7 and the rows of Table S6.
+  run_local.sh                                      Runs the recovery study: 10 fits per dataset and the sandwich step.
+  study.jl                                          One fit or one sandwich step of the recovery study for one dataset.
+  data/                                             1 file, 0.0 MB
+  results/                                          6 files, 1.5 MB
+  figures/                                          2 files, 0.4 MB
+    figS7_apoptosis_recovery.pdf, figS7_apoptosis_recovery.png
+
+extrinsic_apoptosis_model/fits/
+  collect_starts.py                                 Per-start tables of the multistart fits (rows all, cd95, sctl_pa, sctl_scsh, pa_scsh).
+  fit_one_start.jl                                  One FOCEI fit of the extrinsic apoptosis model from one of the 600 start points, optionally on a data subset.
+  fit_pa_scsh.jl                                    One fit of the PA and SCSH objective (row pa_scsh, no SCTL data) from one start point.
+  run_local.sh                                      Multistart fits of one data combination for a range of the 600 start points.
+  results/                                          14 files, 0.3 MB
+
+extrinsic_apoptosis_model/inner_optimization_away/
+  analyse.py                                        Per-cell summary (results/per_cell.csv) of the raw output of study.jl.
+  run_local.sh                                      Runs study.jl for the five population vectors of data/thetas.txt.
+  study.jl                                          Inner optimization robustness at one population vector away from the estimate.
+  data/                                             3 files, 0.0 MB
+  results/                                          1 file, 0.1 MB
+  Reads from other folders:
+    ../../MixedEffectDataIntegration/data/ExtrinsicApoptosis/start_points_600/start_<k>.txt
+    ../figS2_inner_robustness/study.jl (same method)
+
+extrinsic_apoptosis_model/tableS7_parameter_estimates/
+  table_s7.jl                                       Table S7: objective check at the estimate (argument check), sandwich standard errors and 95 % Wald intervals.
+  results/                                          4 files, 0.1 MB
+  Reads from other folders:
+    ../fits/results/all/parameter_estimate.txt and random_effect_modes.csv
+
+Limits of reproducibility
+- The fits and studies of runtime classes C and D were not rerun; the stored results are those of the manuscript. Reruns reproduce them up to numerical differences of the optimizer and of threaded summation on other hardware.
+- The raw per-start and per-task outputs of the fits and studies are not part of this folder. Without them conversion_reaction_model/weighting_unweighted_vs_weighted/collect.py, extrinsic_apoptosis_model/fits/collect_starts.py, extrinsic_apoptosis_model/figS7_tableS6_recovery/collect_results.py and extrinsic_apoptosis_model/inner_optimization_away/analyse.py stop with 'no raw output found' and write nothing; conversion_reaction_model/fits/collect.py then rewrites results/ from the stored results/<SCEN>/starts.csv.
+- The unweighted apoptosis multistart (100 starts) is part of this folder only through its 27 near-best optima (extrinsic_apoptosis_model/figS6_tableS5_weighting/data/unweighted_near_best/, results/unweighted_near_best_*).
+- Figure 7, row sctl_scsh: hessian_mc.jl reads the refits results/refit_sctl_scsh_rank<r>_start<k>/, which are not part of this folder; run_local.sh refit sctl_scsh computes them first (hours per start).
+- Figure 7, row all: hessian_all.jl needs the random-effect modes of a start, which are stored for rank 1 only; ranks 2 to 10 of this row cannot be recomputed from this folder.

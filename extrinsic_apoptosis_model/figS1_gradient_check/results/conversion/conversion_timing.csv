@@ -1,0 +1,10 @@
+data,method,seconds,threads
+SCTL,finite_forward,0.056551333,8
+SCTL,finite_central,0.110708458,8
+SCTL,forwarddiff,0.003744125,8
+PA,finite_forward,0.007448417,8
+PA,finite_central,0.012923708,8
+PA,forwarddiff,0.001180041,8
+SCSH,finite_forward,0.007482625,8
+SCSH,finite_central,0.012950208,8
+SCSH,forwarddiff,0.001271417,8

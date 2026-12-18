@@ -1,0 +1,3 @@
+model,attempted,failed_penalty,shown_objectives,stopped,parameter_vectors,best_start,best_objective,colouring_interval,red_runs,coloured_groups,max_parameter_deviation_red,x_range
+conversion,200,0,200,0,200,66,-72.80621439057768,0.01,87,2,0.00020126789775520848,-11.513 to 6.908
+apoptosis,600,5,595,4,591,334,-52.7762711085,0.01,243,22,2.3508603714143046,-11.513 to 22.144

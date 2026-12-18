@@ -1,0 +1,32 @@
+{
+  "profiles": 49,
+  "numeric_profiles": 40,
+  "analytic_profiles": 9,
+  "points": 5958,
+  "numeric_points": 4923,
+  "analytic_points": 1035,
+  "strict_valid_points": 5783,
+  "invalid_points": 175,
+  "failed_points": 1,
+  "below_reference_points": 0,
+  "invalid_near_peak": 0,
+  "invalid_displayed": 39,
+  "invalid_reasons": {
+    "gradient": 101,
+    "gradient_and_reevaluation": 47,
+    "reevaluation": 26,
+    "failed": 1
+  },
+  "invalid_with_valid_alternative": 21,
+  "invalid_with_no_valid_alternative": 154,
+  "valid_alternative_min_objective_difference": 5.434789571268084e-06,
+  "valid_alternative_max_objective_difference": 650.9452208057696,
+  "all_profile_grids_complete": true,
+  "projected_gradient_limit": 0.005,
+  "reevaluation_limit": 0.001,
+  "fixed_coordinate_limit": 1e-10,
+  "below_reference_limit": 0.0001,
+  "note": "Alternative higher objectives are not substituted for unresolved lower candidates",
+  "tau_reevaluation": "results/tau_reevaluation",
+  "tau_reevaluation_points": 460
+}

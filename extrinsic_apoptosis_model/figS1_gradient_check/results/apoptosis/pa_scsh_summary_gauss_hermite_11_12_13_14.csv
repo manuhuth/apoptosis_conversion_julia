@@ -1,0 +1,5 @@
+dataset,means,F,time_finite_forward,time_finite_central,time_forwarddiff,time_sensitivity,threads
+11,gauss_hermite,57.348108500555654,3.0327e-5,5.395e-5,1.207e-5,4.262e-6,8
+12,gauss_hermite,71.49715279208993,2.933e-5,5.5278e-5,1.0069e-5,5.492e-6,8
+13,gauss_hermite,5060.567598714621,1.2905e-5,2.6559e-5,5.374e-6,9.28e-7,8
+14,gauss_hermite,5405.39487077277,1.2616e-5,2.4366e-5,8.022e-6,4.67e-7,8

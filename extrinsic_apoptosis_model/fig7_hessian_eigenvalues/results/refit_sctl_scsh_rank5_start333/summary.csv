@@ -1,0 +1,2 @@
+combination,start,objective_multistart,objective_multistart_modes,objective_estimate,rounds,status,iterations,certified,gradient_max_interior,n_at_bound,max_parameter_change,seconds
+sctl_scsh,333,11.989833697847814,11.989833774730414,11.987452852224436,2,step,165,true,0.05461985294043581,0,2.4607544589795047,6702.312313079834

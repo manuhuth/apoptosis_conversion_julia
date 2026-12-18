@@ -1,0 +1,26 @@
+name = "MixedEffectDataIntegration"
+uuid = "4aed8fa6-3bcd-41eb-a254-2c2cb9982c15"
+version = "0.1.0"
+authors = ["Manuel Huth"]
+
+[deps]
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+ComponentArrays = "b0b7db55-cfe3-40fc-9ded-d10e2dbeff66"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
+InteriorPointBFGS = "7f1de7af-59b0-40d4-accf-f5bd7649220f"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+NoLimits = "1d491b74-35a5-408f-ae19-cf8524c3769d"
+OrdinaryDiffEq = "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+
+[sources]
+InteriorPointBFGS = {rev = "ed307b3b6b9f6c9af31d4c94d3f7323f9630596f", url = "https://github.com/manuhuth/InteriorPointBFGS.jl"}
+NoLimits = {rev = "75278dfe40e96dd3d6b9409380b04c4159fb88c5", url = "https://github.com/manuhuth/NoLimits.jl"}
+
+[compat]
+InteriorPointBFGS = "0.2.0"
+NoLimits = "0.2.10"
